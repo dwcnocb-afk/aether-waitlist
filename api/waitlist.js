@@ -10,7 +10,7 @@ module.exports = async function handler(req, res) {
   const teamSize=clean(body.teamSize,40), currentCRM=clean(body.currentCRM,120), responseSpeed=clean(body.responseSpeed,40), licensedStates=clean(body.licensedStates,250);
   const allowed=['Website','Google Ads','Facebook / Instagram Ads','Zillow','LendingTree','Bankrate / NerdWallet','Referral','Realtor / Partner','Other'];
   const leadSources=Array.isArray(body.leadSources)?[...new Set(body.leadSources.filter(v=>allowed.includes(v)))]:[];
-  if(!name||!brokerage||!teamSize||!currentCRM===''||!responseSpeed||!licensedStates||!leadSources.length||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||body.consent!==true)
+  if(!name||!brokerage||!teamSize||!currentCRM||!responseSpeed||!licensedStates||!leadSources.length||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||body.consent!==true)
     return res.status(400).json({error:'Complete all qualification fields and provide a valid email and consent.'});
   let score=0; const reasons=[];
   if(teamSize==='Solo'||teamSize==='2–5 people'){score+=2;reasons.push('small independent team (+2)');} else if(teamSize==='6–10 people'){score+=1;reasons.push('mid-sized team (+1)');}
