@@ -14,6 +14,6 @@ module.exports = async function handler(req,res){
       registered+=(data.records||[]).filter(r=>!['withdrawn','cancelled','canceled'].includes(String(r.fields?.Status||'').trim().toLowerCase())).length;
       offset=data.offset;
     }while(offset);
-    return res.status(200).json({registered,capacity:15,remaining:Math.max(0,15-registered)});
+    return res.status(200).json({registered,capacity:5,remaining:Math.max(0,5-registered)});
   }catch(error){console.error('Waitlist count request failed:',error.message);return res.status(502).json({error:'Waitlist count unavailable.'});}
 };
