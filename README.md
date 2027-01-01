@@ -16,8 +16,9 @@ Create a new base called `Aether AI Waitlist` and a table called `Waitlist`. Add
 |---|---|
 | Name | Single line text |
 | Email | Email |
-| Brokerage | Single line text |
-| Team size | Single line text |
+| Brokerage | Single line text (optional / legacy) |
+| Company website | URL or single line text |
+| Team size | Single line text (optional / legacy) |
 | Status | Single line text |
 | Joined | Date with time enabled |
 | Consent | Checkbox |
@@ -45,7 +46,7 @@ The dashboard is bound to `127.0.0.1` and is not exposed to the public internet.
 
 ## Before it can accept public signups
 
-The Vercel environment variables, separate Airtable table, and deployment must be configured. The workspace contains the page and function source, but it is not yet linked to a Vercel project. Add this folder to the correct project and deploy after the environment variables are configured.
+The Vercel environment variables, separate Airtable table, and deployment must be configured. The repository is linked to the `aether-waitlist` Vercel project. Confirm the environment variables and Airtable field names below before treating the live form as operational.
 
 ## Privacy and launch checks
 
@@ -56,3 +57,8 @@ The Vercel environment variables, separate Airtable table, and deployment must b
 - Keep the waitlist limited to broker contact details. Any future borrower-data processing needs separate product privacy terms, documented workflows, and a review of applicable financial/privacy obligations.
 - The policy is a working notice, not a legal opinion or a certification of compliance. Have counsel or a Nigeria data-protection professional review it before public launch, particularly the cross-border transfer basis and any Texas-law applicability.
 
+
+
+## Current response-time test form
+
+The public form now collects only name, work email, company website, and permission. Ensure the Airtable `Waitlist` table has a `Company website` field (URL or single-line text), plus `Name`, `Email`, `Status`, `Joined`, `Consent`, and `Source`. The first-five founding offer is tracked separately from total signups; the form remains open after the five places are filled.
